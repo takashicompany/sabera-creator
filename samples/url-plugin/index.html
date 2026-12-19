@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL プラグインの見本</title>
+  <!-- sabera.js はこのページと同じ場所に置く（sabase/sdk/sabera.js をコピー） -->
+  <script src="sabera.js"></script>
+</head>
+<body style="font-family: sans-serif; padding: 16px">
+  <h1>URL プラグインの見本</h1>
+  <p id="state">つないでいます…</p>
+  <p><button id="show">グラスに「こんにちは」を出す</button></p>
+  <p>保存データ（localStorage）の数: <span id="ls"></span></p>
+  <script>
+    const state = document.getElementById('state');
+    document.getElementById('ls').textContent = String(localStorage.length);
+    function show(text) {
+      sabera.enterEmptyScreenPage();
+      sabera.sendEmptyScreenContent(text);
+    }
+    sabera.ready().then((s) => {
+      state.textContent = 'sabase とつながりました（グラス: ' + (s && s.connected ? 'つながっている' : 'つながっていない') + '）';
+      show('こんにちは（URL のプラグイン）');
+    }).catch((e) => { state.textContent = 'つなげませんでした: ' + e; });
+    document.getElementById('show').onclick = () => show('こんにちは ' + new Date().toLocaleTimeString());
+    sabera.on('gesture', (e) => show('ジェスチャー: ' + e.type));
+  </script>
+</body>
+</html>

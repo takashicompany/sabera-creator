@@ -1,0 +1,20 @@
+SABERA Creator
+Copyright 2026 takashicompany
+
+このリポジトリのコードは MIT License（LICENSE）で提供します。
+
+一部のコード（Gradle・Xcode の設定、Android のマニフェスト、iOS の Info.plist）は
+次のサンプルをもとに改変しています。
+
+  Sabera App SDK Samples
+  Copyright 2026 株式会社jig.jp
+  Apache License 2.0（LICENSE-APACHE）
+
+もとにした部分には、引き続き Apache License 2.0 が適用されます。
+
+サンプルが依存する Sabera App SDK 本体（jp.jig.sabera.app.sdk:*、AAR / XCFramework）は
+このリポジトリには含まれず、Apache License 2.0 の対象外です。
+SDK 本体の利用には別途 SDK 利用規約が適用されます。
+
+sabase/ と sabase-plugin-maker/ は別のリポジトリ（git submodule）で、
+それぞれのリポジトリの LICENSE・NOTICE に従います。

@@ -1,0 +1,26 @@
+# ビルドの生成物
+*.iml
+.gradle/
+.kotlin/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.apk
+*.aab
+*.ipa
+.DS_Store
+.idea/
+
+# 端末ごとの設定
+local.properties
+
+# アプリに入れるキー・署名の鍵（コミットしない）
+secrets.properties
+.secrets/
+*.key
+**/BuiltInKeys.generated.*
+*.jks
+*.keystore
+*.p12
+*.mobileprovision

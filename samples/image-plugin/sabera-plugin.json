@@ -1,0 +1,7 @@
+{
+    "format": "sabera-plugin",
+    "formatVersion": 1,
+    "name": "画像の見本",
+    "description": "プラグインの中の画像をスマホに出し、グラスに送る見本です。",
+    "entry": "index.html"
+}

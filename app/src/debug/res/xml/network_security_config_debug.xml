@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- デバッグ版だけ: URL のプラグインに http://localhost・http://127.0.0.1 を開けるようにする（adb reverse で PC の開発サーバーを開く）。
+     ほかの平文の通信は許さない（リリース版はこの設定を持たない） -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

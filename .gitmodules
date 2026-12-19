@@ -1,0 +1,6 @@
+[submodule "sabase"]
+	path = sabase
+	url = https://github.com/takashicompany/sabase.git
+[submodule "sabase-plugin-maker"]
+	path = sabase-plugin-maker
+	url = https://github.com/takashicompany/sabase-plugin-maker.git

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>画像の見本</title>
+  <script src="../../sdk/sabera.js"></script>
+</head>
+<body style="font-family: sans-serif; padding: 16px">
+  <h1>画像の見本</h1>
+  <p>プラグインの中の画像（img/mark.png）をスマホに出し、グラスにも送ります。</p>
+  <p><img id="mark" src="img/mark.png" width="196" height="196" style="background:#222"></p>
+  <p id="state">準備中…</p>
+  <p><button id="send">グラスに画像を送る</button></p>
+  <script>
+    const state = document.getElementById('state');
+    const mark = document.getElementById('mark');
+    function loaded() {
+      return mark.complete && mark.naturalWidth ? Promise.resolve() : new Promise((ok, ng) => { mark.onload = ok; mark.onerror = ng; });
+    }
+    async function send() {
+      await loaded();
+      const img = sabera.image.fromSource(mark, 196, 196);
+      await sabera.enterImageDisplayPage();
+      await sabera.sendImage(img);
+      state.textContent = 'グラスに送りました（' + mark.naturalWidth + '×' + mark.naturalHeight + '）';
+    }
+    sabera.ready().then(() => send()).catch((e) => { state.textContent = '送れませんでした: ' + e; });
+    document.getElementById('send').onclick = () => send().catch((e) => { state.textContent = '送れませんでした: ' + e; });
+    sabera.on('gesture', (e) => { if (e.type === 'SINGLE_TAP') send(); });
+  </script>
+</body>
+</html>
